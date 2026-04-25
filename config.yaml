@@ -1,0 +1,56 @@
+paths:
+  docs_dir: /Users/gyao/project/forticnapp_md
+  chroma_dir: ./chroma_db
+  bm25_pickle: ./chroma_db/bm25_docs.pkl
+  collection: forticnapp
+  manifest: /Users/gyao/project/forticnapp_md/manifest.json
+  record_manager_db: sqlite:///record_manager.sqlite3
+
+fetcher:
+  base_url: https://docs.fortinet.com/document/lacework-forticnapp
+  request_timeout_s: 30
+  rate_limit_qps: 2
+  user_agent: "forticnapprag/0.1 (+local research)"
+
+embeddings:
+  model_name: BAAI/bge-small-en-v1.5
+  device: mps
+  normalize: true
+
+chunking:
+  headers_to_split_on:
+    - ["#",   "h1"]
+    - ["##",  "h2"]
+    - ["###", "h3"]
+  chunk_size: 800
+  chunk_overlap: 120
+
+retrieval:
+  top_k: 8
+  ensemble_weights: [0.6, 0.4]
+
+sync:
+  # cleanup="full" deletes any chunk not seen in the current run (so removed source
+  # files propagate). Cleanup runs once at the end, not per batch, so a source whose
+  # chunks span multiple batches doesn't re-cycle every run. Loader must return the
+  # entire dataset on every run (it does).
+  batch_size: 2000
+
+llm:
+  default_provider: claude-haiku
+  temperature: 0.1
+  max_tokens: 1024
+
+providers:
+  claude-haiku:
+    type: anthropic
+    model: claude-haiku-4-5
+  claude-sonnet:
+    type: anthropic
+    model: claude-sonnet-4-6
+  gemini-flash:
+    type: google
+    model: gemini-2.5-flash
+  gemini-pro:
+    type: google
+    model: gemini-2.5-pro

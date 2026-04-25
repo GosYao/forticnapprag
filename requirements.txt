@@ -1,0 +1,33 @@
+# Core LangChain
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-text-splitters>=0.3.0
+
+# LangChain integrations
+langchain-chroma>=0.1.4
+langchain-huggingface>=0.1.0
+langchain-anthropic>=0.2.0
+langchain-google-genai>=2.0.0
+
+# Embedding + BM25 backends
+sentence-transformers>=3.0.0
+chromadb>=0.5.0
+rank-bm25>=0.2.2
+
+# UI
+streamlit>=1.38.0
+
+# Fetcher / scraper
+httpx>=0.27.0
+beautifulsoup4>=4.12.0
+markdownify>=0.13.0
+
+# Infra
+python-dotenv>=1.0.1
+pyyaml>=6.0
+tqdm>=4.66.0
+sqlalchemy>=2.0.0
+
+# Tests
+pytest>=8.0.0
